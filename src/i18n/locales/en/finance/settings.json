@@ -17,9 +17,7 @@
     "currency": "Currency",
     "currencyDescription": "Default currency for display",
     "language": "Language",
-    "languageDescription": "Interface display language",
-    "cycleStartDate": "Cycle Start Date",
-    "cycleStartDateDescription": "The date when each financial cycle starts"
+    "languageDescription": "Interface display language"
   },
   "notifications": {
     "title": "Notifications",
@@ -76,5 +74,24 @@
     "pdfGenerated": "PDF report generated",
     "openFilePicker": "Open your file picker to import data",
     "backupCompleted": "Backup completed successfully"
+  },
+  "cycles": {
+    "title": "Spending cycles",
+    "description": "Each cycle runs from its start date until the day before the next cycle starts. Cycles without a date are inferred from the nearest one (same day of month). Transactions, categories and the dashboard are filtered by these cycles.",
+    "startToday": "Start new cycle today",
+    "startTodayConfirm": "Start a new cycle from {{date}}?",
+    "startTodayDescription": "The current cycle will end yesterday.",
+    "startTodaySuccess": "New cycle started",
+    "saveError": "Could not save the cycle start date",
+    "reset": "Remove saved date",
+    "monthLabel": "Cycle {{month}}",
+    "current": "Current",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "source": {
+      "MANUAL": "Manual",
+      "DETECTED": "Detected",
+      "DEFAULT": "Inferred"
+    }
   }
 }

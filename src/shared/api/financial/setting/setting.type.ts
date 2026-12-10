@@ -11,6 +11,5 @@ export interface IFinance_Setting extends IBaseEntity {
   theme: FINANCIAL_SETTING_THEME
   language: LanguageEnum
   currency: FINANCIAL_SETTING_CURRENCY
-  cycleStartDate: number
   accountId: number
 }

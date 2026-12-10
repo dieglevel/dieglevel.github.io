@@ -17,9 +17,7 @@
     "currency": "Tiền tệ",
     "currencyDescription": "Tiền tệ mặc định để hiển thị",
     "language": "Ngôn ngữ",
-    "languageDescription": "Ngôn ngữ hiển thị giao diện",
-    "cycleStartDate": "Ngày bắt đầu chu kỳ",
-    "cycleStartDateDescription": "Ngày bắt đầu mỗi chu kỳ tài chính"
+    "languageDescription": "Ngôn ngữ hiển thị giao diện"
   },
   "notifications": {
     "title": "Thông báo",
@@ -76,5 +74,23 @@
     "pdfGenerated": "Đã tạo báo cáo PDF",
     "openFilePicker": "Mở trình chọn tệp để nhập dữ liệu",
     "backupCompleted": "Sao lưu hoàn tất"
+  },
+  "cycles": {
+    "title": "Kỳ chi tiêu",
+    "description": "Mỗi kỳ chạy từ ngày bắt đầu đến ngày trước khi kỳ sau bắt đầu. Kỳ chưa nhập ngày được suy ra từ kỳ gần nhất (giữ nguyên ngày trong tháng). Giao dịch, danh mục và dashboard đều lọc theo kỳ này.",
+    "startToday": "Bắt đầu kỳ mới hôm nay",
+    "startTodayConfirm": "Bắt đầu kỳ mới từ {{date}}?",
+    "startTodayDescription": "Kỳ hiện tại sẽ kết thúc vào hôm qua.",
+    "startTodaySuccess": "Đã bắt đầu kỳ mới",
+    "saveError": "Không lưu được ngày bắt đầu kỳ",
+    "reset": "Bỏ ngày đã nhập",
+    "monthLabel": "Kỳ tháng {{month}}",
+    "current": "Hiện tại",
+    "days": "{{count}} ngày",
+    "source": {
+      "MANUAL": "Nhập tay",
+      "DETECTED": "Tự nhận diện",
+      "DEFAULT": "Tự suy ra"
+    }
   }
 }

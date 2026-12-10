@@ -29,7 +29,6 @@ interface DashboardHeaderProps {
   period?: {
     startDate: string
     endDate: string
-    cycleStartDate: number
   }
   onNavigateToCreateTransaction: () => void
 }
@@ -88,11 +87,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
                 gap: 4,
               }}
             >
-              {timeFrame === DashboardTimeFrame.MONTHLY &&
-              period &&
-              period.cycleStartDate > 1
-                ? `${t('header.cycleDayNotice', { day: period.cycleStartDate })} · ${periodLabel}`
-                : periodLabel}
+              {periodLabel}
             </Tag>
           )}
         </div>

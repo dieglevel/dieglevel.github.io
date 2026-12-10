@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useSettingStore } from '../_store/setting.store'
 import { SettingsAppearance } from './SettingsAppearance'
 import { SettingsLocalization } from './SettingsLocalization'
+import { SettingsCycles } from './SettingsCycles'
 import { SettingsNotifications } from './SettingsNotifications'
 import { SettingsSecurity } from './SettingsSecurity'
 import { SettingsDataManagement } from './SettingsDataManagement'
@@ -114,6 +115,8 @@ const Settings = () => {
         />
 
         <SettingsLocalization setting={setting} onUpdate={handleSaveSettings} />
+
+        <SettingsCycles />
 
         <SettingsNotifications
           notifications={notifications}

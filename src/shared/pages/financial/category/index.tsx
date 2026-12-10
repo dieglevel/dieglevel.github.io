@@ -12,7 +12,6 @@ import {
 } from 'antd'
 import { PlusOutlined } from '@ant-design/icons'
 
-import { useSettingStore } from '../_store/setting.store'
 import CategoryModal from './_components/CategoryModal'
 import CategoryTreeNode from './_components/CategoryTreeNode'
 import CategoryDetailModal from './_components/CategoryDetailModal'
@@ -20,7 +19,7 @@ import CategoryViews from './_components/CategoryViews'
 import type dayjs from 'dayjs'
 import type { CategoryView } from './_components/CategoryViews'
 import type { IFinance_Category } from '@/shared/api/financial/category/category.type'
-import { getCycleMonth, getCycleRange } from '@/shared/utils/helper/cycle'
+import { useCycleRange } from '@/shared/api/financial/cycle/useCycleRange'
 import { useMutationFinanceCategory } from '@/shared/api/financial/category/category.mutation'
 import { useGetFinance_Category_List } from '@/shared/api/financial/category/useGetFinance_Category_List'
 import { useThemeMode } from '@/shared/provider/antd-theme.provider'
@@ -42,29 +41,28 @@ export default function Categories() {
   const { mode: themeMode } = useThemeMode()
   const { colors } = getTokens(themeMode)
 
-  const cycleStartDate = useSettingStore(
-    (state) => state.setting?.cycleStartDate ?? 1,
-  )
-  // null = kỳ hiện tại; tự cập nhật khi setting tải xong
+  // null = kỳ hiện tại; ngày bắt đầu/kết thúc kỳ lấy từ server
   const [pickedMonth, setPickedMonth] = useState<dayjs.Dayjs | null>(null)
-  const selectDate = useMemo(
-    () => pickedMonth ?? getCycleMonth(cycleStartDate),
-    [pickedMonth, cycleStartDate],
-  )
+  const cycle = useCycleRange(pickedMonth)
+  const selectDate = cycle.cycleMonth
 
-  // Kỳ chi tiêu bắt đầu trong tháng đã chọn. Gửi ngày dạng YYYY-MM-DD
-  // để BE không lệch ngày theo timezone của server.
+  // Gửi ngày dạng YYYY-MM-DD để BE không lệch ngày theo timezone của server.
   const params = useMemo(
-    () => getCycleRange(selectDate, cycleStartDate),
-    [selectDate, cycleStartDate],
+    () => ({ startDate: cycle.startDate ?? '', endDate: cycle.endDate ?? '' }),
+    [cycle.startDate, cycle.endDate],
   )
 
   const { data: apiResponse, isPending } = useGetFinance_Category_List({
     queryParams: params,
+    options: { enabled: cycle.isReady },
   })
   const selectedMonth = selectDate.format('YYYY-MM')
-  const { data: budgetSummaryResponse } =
-    useGetFinance_Category_Budget_Summary(selectedMonth)
+  const { data: budgetSummaryResponse } = useGetFinance_Category_Budget_Summary(
+    selectedMonth,
+    {
+      enabled: cycle.isReady,
+    },
+  )
   const budgetSummary = budgetSummaryResponse?.data
   const { data: incomePlanResponse } = useGetFinance_IncomePlan(selectedMonth)
   const { mutate: saveIncomePlan, isPending: isSavingIncomePlan } =

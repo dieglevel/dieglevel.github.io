@@ -83,7 +83,6 @@ export interface IFinancialDashboardSummary {
   period?: {
     startDate: string
     endDate: string
-    cycleStartDate: number
   }
   summary: {
     totalIncome: number

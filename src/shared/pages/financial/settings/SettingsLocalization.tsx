@@ -68,29 +68,6 @@ export const SettingsLocalization: React.FC<Props> = ({
             }
           />
         </List.Item>
-
-        <List.Item
-          extra={
-            <Select
-              value={setting.cycleStartDate}
-              onChange={(val) => onUpdate({ cycleStartDate: val })}
-              style={{ width: 160 }}
-              options={Array.from({ length: 31 }, (_, i) => ({
-                label: `${i + 1}`,
-                value: i + 1,
-              }))}
-            />
-          }
-        >
-          <List.Item.Meta
-            title={t('localization.cycleStartDate')}
-            description={
-              <Text type="secondary">
-                {t('localization.cycleStartDateDescription')}
-              </Text>
-            }
-          />
-        </List.Item>
       </List>
     </Card>
   )
