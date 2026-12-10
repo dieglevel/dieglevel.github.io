@@ -65,6 +65,15 @@ export const useMutationTransaction = () => {
     queryKey: transactionKeys.all,
   })
 
+  const mTransaction_DeleteMany = useMutationPost<
+    { deletedCount: number },
+    { ids: Array<number> },
+    'financial-transaction/delete-many'
+  >({
+    endPoint: 'financial-transaction/delete-many',
+    queryKey: transactionKeys.all,
+  })
+
   /**
    * Helper: wrap the create mutation to always include a fresh idempotency key
    * generated at call time. This guarantees every intentional submit has its own key.
@@ -80,6 +89,7 @@ export const useMutationTransaction = () => {
     mTransaction_Create,
     mTransaction_Update,
     mTransaction_Delete,
+    mTransaction_DeleteMany,
     /** Generate a new idempotency key for use in a single transaction action */
     generateKey: generateIdempotencyKey,
   }

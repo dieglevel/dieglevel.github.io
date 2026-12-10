@@ -35,5 +35,8 @@
   "multiItems": "Multiple items",
   "shownCount": "Showing {{shown}} of {{total}} transactions",
   "txCount_one": "{{count}} transaction",
-  "txCount_other": "{{count}} transactions"
+  "txCount_other": "{{count}} transactions",
+  "deleteSelectedTitle": "Delete {{count}} selected transactions?",
+  "deleteSelectedDescription": "Wallet balances will be reverted for completed transactions. This cannot be undone.",
+  "deleteSelectedSuccess": "Deleted {{count}} transactions"
 }

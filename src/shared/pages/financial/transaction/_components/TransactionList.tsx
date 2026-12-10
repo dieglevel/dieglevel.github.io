@@ -31,7 +31,7 @@ interface TransactionListProps {
   onSelectChange: (selectedKeys: Array<React.Key>) => void
   onViewDetail: (transaction: IFinance_Transaction) => void
   pagination?: TablePaginationConfig
-  onPageChange: (newPage: number) => void
+  onPageChange: (newPage: number, newPageSize: number) => void
   onDelete: (transactionId: number) => void
   onEdit: (transaction: IFinance_Transaction) => void
 }
@@ -282,17 +282,24 @@ export const TransactionList: React.FC<TransactionListProps> = ({
         })
       )}
 
-      <div className="tx-pagination">
-        <Pagination
-          current={pagination?.current}
-          pageSize={pagination?.pageSize}
-          total={pagination?.total}
-          onChange={onPageChange}
-          showSizeChanger={false}
-          simple={isMobile}
-          hideOnSinglePage
-        />
-      </div>
+      {!!pagination?.total && (
+        <div className="tx-pagination">
+          <Pagination
+            current={pagination.current}
+            pageSize={pagination.pageSize}
+            total={pagination.total}
+            onChange={onPageChange}
+            showSizeChanger={!isMobile}
+            pageSizeOptions={[10, 20, 50, 100]}
+            showTotal={
+              isMobile
+                ? undefined
+                : (total, [from, to]) => `${from}–${to} / ${total}`
+            }
+            simple={isMobile}
+          />
+        </div>
+      )}
     </Spin>
   )
 }

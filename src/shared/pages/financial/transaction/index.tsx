@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FloatButton, Grid } from 'antd'
+import { App, FloatButton, Grid } from 'antd'
 import { PlusOutlined } from '@ant-design/icons'
 import { useRouter } from '@tanstack/react-router'
 import dayjs from 'dayjs'
@@ -14,7 +14,7 @@ import { TransactionToolbar } from './_components/TransactionToolbar'
 import { TransactionFilterModal } from './_components/TransactionFilterModal'
 import { TransactionUpsertDrawer } from './_components/TransactionUpsertDrawer'
 import type { TransactionUpsertTarget } from './_components/TransactionUpsertDrawer'
-import type { TablePaginationConfig, TabsProps } from 'antd'
+import type { TabsProps } from 'antd'
 import './transaction-page.css'
 import type { Dayjs } from 'dayjs'
 import type { IFinance_Category } from '@/shared/api/financial/category/category.type'
@@ -45,14 +45,12 @@ export function Transactions() {
   const screens = useBreakpoint()
   const router = useRouter()
   const isMobile = !screens.md
+  const { message } = App.useApp()
   const [page, setPage] = useState(1)
-  const [pageData, setPageData] = useState<TablePaginationConfig>({
-    current: -1,
-    pageSize: 20,
-    total: 0,
-  })
+  const [pageSize, setPageSize] = useState(20)
 
-  const { mTransaction_Delete } = useMutationTransaction()
+  const { mTransaction_Delete, mTransaction_DeleteMany } =
+    useMutationTransaction()
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('all')
 
@@ -133,7 +131,7 @@ export function Transactions() {
       fromDate: cycleRange.startDate,
       toDate: cycleRange.endDate,
       page,
-      limit: pageData.pageSize || 20,
+      limit: pageSize,
       type: isType(activeTab) ? activeTab : undefined,
       status: isStatus(activeTab) ? activeTab : undefined,
       walletId: walletFilter === 'all' ? undefined : walletFilter,
@@ -141,6 +139,20 @@ export function Transactions() {
   })
 
   const transactions = dataTransaction?.data.data || []
+  const totalCount = dataTransaction?.data.meta.total || 0
+
+  // Đổi bộ lọc / kỳ → về trang 1 và bỏ chọn
+  useEffect(() => {
+    setPage(1)
+    setSelectedKeys([])
+  }, [activeTab, walletFilter, cycleRange.startDate, cycleRange.endDate])
+
+  // Xóa hết giao dịch ở trang cuối → lùi về trang hợp lệ cuối cùng
+  useEffect(() => {
+    if (!dataTransaction || isFetching) return
+    const lastPage = Math.max(1, Math.ceil(totalCount / pageSize))
+    if (page > lastPage) setPage(lastPage)
+  }, [dataTransaction, isFetching, totalCount, pageSize, page])
   const uncategorizedCount = transactions.filter(isUncategorized).length
 
   // Options Select
@@ -200,6 +212,23 @@ export function Transactions() {
     )
   }
 
+  const handleDeleteSelected = () => {
+    const ids = selectedKeys.map(Number)
+    if (ids.length === 0) return
+
+    mTransaction_DeleteMany.mutate(
+      { body: { ids }, idempotencyKey: generateIdempotencyKey() },
+      {
+        onSuccess: () => {
+          message.success(
+            t('transaction.deleteSelectedSuccess', { count: ids.length }),
+          )
+          setSelectedKeys([])
+        },
+      },
+    )
+  }
+
   const openCreateDrawer = () => {
     setUpsertTarget({ mode: 'create' })
   }
@@ -214,9 +243,10 @@ export function Transactions() {
       <TransactionHeader
         isMobile={isMobile}
         filteredCount={transactions.length}
-        totalCount={dataTransaction?.data.meta.total || 0}
+        totalCount={totalCount}
         selectedCount={selectedKeys.length}
-        onDeleteSelected={() => setSelectedKeys([])}
+        isDeleting={mTransaction_DeleteMany.isPending}
+        onDeleteSelected={handleDeleteSelected}
         onOpenAddModal={openCreateDrawer}
       />
 
@@ -258,10 +288,7 @@ export function Transactions() {
         onClearStatus={() => setStatusFilter('all')}
         onResetAll={handleResetFilter}
         cycleMonth={cycleMonth}
-        onCycleMonthChange={(month) => {
-          setPickedMonth(month)
-          setPage(1)
-        }}
+        onCycleMonthChange={setPickedMonth}
         cycleLabel={cycleLabel}
       />
 
@@ -273,8 +300,17 @@ export function Transactions() {
         selectedKeys={selectedKeys}
         onSelectChange={setSelectedKeys}
         onViewDetail={handleViewDetail}
-        pagination={pageData}
-        onPageChange={(newPage) => setPage(newPage)}
+        pagination={{ current: page, pageSize, total: totalCount }}
+        onPageChange={(newPage, newPageSize) => {
+          if (newPageSize !== pageSize) {
+            setPageSize(newPageSize)
+            setPage(1)
+          } else {
+            setPage(newPage)
+          }
+          setSelectedKeys([])
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}
         onDelete={handleDeleteTransaction}
         onEdit={handleEditTransaction}
       />

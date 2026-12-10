@@ -34,5 +34,8 @@
   "uncategorized": "Chưa phân loại",
   "multiItems": "Nhiều hạng mục",
   "shownCount": "Hiện {{shown}} / {{total}} giao dịch",
-  "txCount": "{{count}} giao dịch"
+  "txCount": "{{count}} giao dịch",
+  "deleteSelectedTitle": "Xóa {{count}} giao dịch đã chọn?",
+  "deleteSelectedDescription": "Số dư ví sẽ được hoàn lại theo các giao dịch đã hoàn tất. Không thể hoàn tác.",
+  "deleteSelectedSuccess": "Đã xóa {{count}} giao dịch"
 }

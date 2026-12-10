@@ -1,5 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { Popconfirm } from 'antd'
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons'
 
 interface TransactionHeaderProps {
@@ -7,6 +8,7 @@ interface TransactionHeaderProps {
   filteredCount: number
   totalCount: number
   selectedCount: number
+  isDeleting?: boolean
   onDeleteSelected: () => void
   onOpenAddModal: () => void
 }
@@ -16,6 +18,7 @@ export const TransactionHeader: React.FC<TransactionHeaderProps> = ({
   filteredCount,
   totalCount,
   selectedCount,
+  isDeleting = false,
   onDeleteSelected,
   onOpenAddModal,
 }) => {
@@ -34,13 +37,24 @@ export const TransactionHeader: React.FC<TransactionHeaderProps> = ({
       </div>
       <div className="tx-header-actions">
         {selectedCount > 0 && (
-          <button
-            type="button"
-            className="tx-btn danger"
-            onClick={onDeleteSelected}
+          <Popconfirm
+            title={t('transaction.deleteSelectedTitle', {
+              count: selectedCount,
+            })}
+            description={t('transaction.deleteSelectedDescription')}
+            onConfirm={onDeleteSelected}
+            okText={t('common.delete')}
+            cancelText={t('common.cancel')}
+            okButtonProps={{ danger: true, loading: isDeleting }}
           >
-            <DeleteOutlined /> {t('common.delete')} ({selectedCount})
-          </button>
+            <button
+              type="button"
+              className="tx-btn danger"
+              disabled={isDeleting}
+            >
+              <DeleteOutlined /> {t('common.delete')} ({selectedCount})
+            </button>
+          </Popconfirm>
         )}
         {!isMobile && (
           <button type="button" className="tx-btn" onClick={onOpenAddModal}>

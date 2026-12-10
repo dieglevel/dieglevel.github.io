@@ -34,5 +34,8 @@
   "uncategorized": "미분류",
   "multiItems": "여러 항목",
   "shownCount": "{{total}}건 중 {{shown}}건 표시",
-  "txCount": "{{count}}건"
+  "txCount": "{{count}}건",
+  "deleteSelectedTitle": "선택한 거래 {{count}}건을 삭제하시겠습니까?",
+  "deleteSelectedDescription": "완료된 거래는 지갑 잔액이 되돌려집니다. 되돌릴 수 없습니다.",
+  "deleteSelectedSuccess": "거래 {{count}}건을 삭제했습니다"
 }
